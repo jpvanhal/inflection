@@ -90,7 +90,8 @@ UNCOUNTABLES: typing.Set[str] = {
     'rice',
     'series',
     'sheep',
-    'species'}
+    'species',
+    'diabetes'}
 
 
 def _irregular(singular: str, plural: str) -> None:
