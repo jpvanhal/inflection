@@ -377,7 +377,7 @@ def titleize(word: str) -> str:
       '2nd Part'
 
     """
-    ordinal = r"\d+(?i:st|nd|rd|th)(?=$|[\W_]|[A-Z][a-z])"
+    ordinal = r"(?<!\d)\d+(?i:st|nd|rd|th)(?=$|[\W_]|[A-Z][a-z])"
     word = re.sub(ordinal, lambda match: match.group(0).lower(), word)
     title = re.sub(
         r"\b('?\w)",

@@ -364,6 +364,12 @@ def test_titleize(before: str, titleized: str) -> None:
     assert titleized == inflection.titleize(before)
 
 
+def test_titleize_is_linear_on_digit_runs() -> None:
+    start = time.perf_counter()
+    assert inflection.titleize("1" * 50_000) == "1" * 50_000
+    assert time.perf_counter() - start < 1
+
+
 @pytest.mark.parametrize(("camel", "underscore"), CAMEL_TO_UNDERSCORE)
 def test_camelize(camel: str, underscore: str) -> None:
     assert camel == inflection.camelize(underscore)
