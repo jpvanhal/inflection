@@ -1,5 +1,59 @@
 [build-system]
-requires = ["setuptools>=44", "wheel", "setuptools_scm[toml]>=3.4.3"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools_scm]
+[project]
+name = "inflection"
+dynamic = ["version"]
+description = "A port of Ruby on Rails inflector to Python"
+readme = "README.rst"
+authors = [{ name = "Janne Vanhala", email = "janne.vanhala@gmail.com" }]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/jpvanhal/inflection"
+Documentation = "https://inflection.readthedocs.io/"
+Issues = "https://github.com/jpvanhal/inflection/issues"
+Changelog = "https://github.com/jpvanhal/inflection/releases"
+
+[dependency-groups]
+dev = ["pytest", "mypy", "ruff"]
+
+[tool.setuptools]
+packages = ["inflection"]
+
+[tool.setuptools.dynamic]
+version = { attr = "inflection.__version__" }
+
+[tool.pytest.ini_options]
+addopts = "--doctest-modules"
+testpaths = ["inflection", "test_inflection.py"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.mypy]
+strict = true
+disallow_any_decorated = true
+disallow_any_explicit = true
+warn_unreachable = true
