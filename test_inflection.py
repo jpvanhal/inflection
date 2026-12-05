@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import time
 import typing
 
 import pytest
@@ -362,6 +363,12 @@ def test_camelize_with_underscores() -> None:
 )
 def test_underscore(camel: str, underscore: str) -> None:
     assert underscore == inflection.underscore(camel)
+
+
+def test_underscore_is_linear_on_uppercase_runs() -> None:
+    start = time.perf_counter()
+    assert inflection.underscore("A" * 50_000) == "a" * 50_000
+    assert time.perf_counter() - start < 1
 
 
 @pytest.mark.parametrize(
