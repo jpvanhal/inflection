@@ -5,8 +5,8 @@ Inflection is a string transformation library.  It singularizes and pluralizes
 English words, and transforms strings from CamelCase to underscored_string.
 Inflection is a port of `Ruby on Rails`_' `inflector`_ to Python.
 
-.. _Ruby on Rails: http://rubyonrails.org
-.. _inflector: http://api.rubyonrails.org/classes/ActiveSupport/Inflector.html
+.. _Ruby on Rails: https://rubyonrails.org
+.. _inflector: https://api.rubyonrails.org/classes/ActiveSupport/Inflector.html
 
 
 Installation
@@ -23,7 +23,7 @@ Contributing
 To contribute to Inflector `create a fork`_ on GitHub. Clone your fork, make
 some changes, and submit a pull request.
 
-.. _create a fork: https://github.com/jpvanhal/inflection/fork_select
+.. _create a fork: https://github.com/jpvanhal/inflection/fork
 
 
 API Documentation
