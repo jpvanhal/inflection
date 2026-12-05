@@ -122,7 +122,9 @@ SINGULAR_TO_PLURAL: TestParameters = (
 
     ("cow", "kine"),
     ("database", "databases"),
-    ("human", "humans")
+    ("human", "humans"),
+    ("goose", "geese"),
+    ("mongoose", "mongooses")
 )
 
 CAMEL_TO_UNDERSCORE: TestParameters = (
