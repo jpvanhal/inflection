@@ -8,5 +8,4 @@ docs/_build/
 .mypy_cache/
 .venv/
 build/
-dist/
 uv.lock
