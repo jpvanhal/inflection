@@ -18,7 +18,6 @@ __version__ = '0.6.0'
 RegexReplaceList = typing.List[typing.Tuple[str, str]]
 
 PLURALS: RegexReplaceList = [
-    (r"(?i)(gas|bias|atlas)$", r'\1es'),
     (r"(?i)(quiz)$", r'\1zes'),
     (r"(?i)^(oxen)$", r'\1'),
     (r"(?i)^(ox)$", r'\1en'),
@@ -36,7 +35,7 @@ PLURALS: RegexReplaceList = [
     (r"(?i)([ti])um$", r'\1a'),
     (r"(?i)(buffal|potat|tomat)o$", r'\1oes'),
     (r"(?i)(bu)s$", r'\1ses'),
-    (r"(?i)(alias|status)$", r'\1es'),
+    (r"(?i)(alias|status|bias|atlas|(?:^|_)gas)$", r'\1es'),
     (r"(?i)(octop|vir)i$", r'\1i'),
     (r"(?i)(octop|vir)us$", r'\1i'),
     (r"(?i)^(ax|test)is$", r'\1es'),
@@ -45,14 +44,13 @@ PLURALS: RegexReplaceList = [
 ]
 
 SINGULARS: RegexReplaceList = [
-    (r"(?i)(gas|bias|atlas)(es)?$", r'\1'),
     (r"(?i)(database)s$", r'\1'),
     (r"(?i)(quiz)zes$", r'\1'),
     (r"(?i)(matr)ices$", r'\1ix'),
     (r"(?i)(vert|ind)ices$", r'\1ex'),
     (r"(?i)(passer)sby$", r'\1by'),
     (r"(?i)^(ox)en", r'\1'),
-    (r"(?i)(alias|status)(es)?$", r'\1'),
+    (r"(?i)(alias|status|bias|atlas|(?:^|_)gas)(es)?$", r'\1'),
     (r"(?i)(octop|vir)(us|i)$", r'\1us'),
     (r"(?i)^(a)x[ie]s$", r'\1xis'),
     (r"(?i)(cris|test)(is|es)$", r'\1is'),

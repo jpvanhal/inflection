@@ -99,6 +99,8 @@ SINGULAR_TO_PLURAL: TestParameters = (
     ("octopus", "octopi"),
     ("virus", "viri"),
     ("alias", "aliases"),
+    ("saga", "sagas"),
+    ("omega", "omegas"),
     ("portfolio", "portfolios"),
 
     ("vertex", "vertices"),
@@ -460,6 +462,7 @@ def test_tableize(string: str, tableized: str) -> None:
     ("Gas", "Gases"),
     ("Bias", "Biases"),
     ("Atlas", "Atlases"),
+    ("natural_gas", "natural_gases"),
 ])
 def test_singular_nouns_ending_in_single_s(singular: str, plural: str) -> None:
     assert inflection.singularize(singular) == singular
