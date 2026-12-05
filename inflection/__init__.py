@@ -13,7 +13,7 @@ import re
 import typing
 import unicodedata
 
-__version__ = '0.6.0'
+__version__ = '0.6.1'
 
 RegexReplaceList = typing.List[typing.Tuple[str, str]]
 
