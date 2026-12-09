@@ -91,6 +91,7 @@ UNCOUNTABLES: typing.Set[str] = {
     'series',
     'sheep',
     'species',
+    'this',
     'diabetes'}
 
 
