@@ -113,6 +113,7 @@ SINGULAR_TO_PLURAL: TestParameters = (
 
     ("rice", "rice"),
     ("pasta", "pasta"),
+    ("this", "this"),
     ("diabetes", "diabetes"),
     ("shoe", "shoes"),
 
