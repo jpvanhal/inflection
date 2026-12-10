@@ -164,12 +164,38 @@ def camelize(string: str, uppercase_first_letter: bool = True) -> str:
         >>> camelize(underscore("IOError"))
         'IoError'
 
+    Consecutive underscores are preserved so that the transformation stays
+    reversible::
+
+        >>> camelize("device__type")
+        'Device__type'
+        >>> underscore(camelize("device__type"))
+        'device__type'
+
     :param uppercase_first_letter: if set to `True` :func:`camelize` converts
         strings to UpperCamelCase. If set to `False` :func:`camelize` produces
         lowerCamelCase. Defaults to `True`.
     """
     if uppercase_first_letter:
-        return re.sub(r"(?:^|_)(.)", lambda m: m.group(1).upper(), string)
+        # Keep a leading run of underscores untouched and do not uppercase
+        # the first letter after it.
+        leading = string[: len(string) - len(string.lstrip("_"))]
+        rest = string[len(leading):]
+
+        # A single underscore is a word separator: drop it and uppercase the
+        # following letter. A run of two or more underscores is kept as is,
+        # leaving the following letter's case unchanged, so that `underscore`
+        # can map the result back to the original string.
+        def replace(match: "re.Match[str]") -> str:
+            run = match.group(1)
+            if len(run) == 1:
+                return match.group(2).upper()
+            return match.group(0)
+
+        rest = re.sub(r"(_+)(.)", replace, rest)
+        if leading:
+            return leading + rest
+        return rest[:1].upper() + rest[1:]
     else:
         return string[:1].lower() + camelize(string)[1:]
 
