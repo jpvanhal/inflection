@@ -142,6 +142,17 @@ CAMEL_TO_UNDERSCORE_WITHOUT_REVERSE: TestParameters = (
     ("HTML",                  "html"),
 )
 
+CAMEL_TO_UNDERSCORE_CONSECUTIVE_UNDERSCORES: TestParameters = (
+    ("A__bC",                 "a__b_c"),
+    ("A___bC",                "a___b_c"),
+    ("A____bC",               "a____b_c"),
+    ("Ab__cdEf",              "ab__cd_ef"),
+    ("Device__type",          "device__type"),
+    ("_a",                    "_a"),
+    ("__a",                   "__a"),
+    ("___a",                  "___a"),
+)
+
 STRING_TO_PARAMETERIZED: TestParameters = (
     (u"Donald E. Knuth", "donald-e-knuth"),
     (
@@ -386,6 +397,31 @@ def test_camelize_empty_string(uppercase_first_letter: bool) -> None:
 
 def test_camelize_with_underscores() -> None:
     assert "CamelCase" == inflection.camelize('Camel_Case')
+
+
+@pytest.mark.parametrize(
+    ("camel", "underscore"),
+    CAMEL_TO_UNDERSCORE_CONSECUTIVE_UNDERSCORES
+)
+def test_camelize_and_underscore_preserve_consecutive_underscores(
+    camel: str, underscore: str
+) -> None:
+    assert camel == inflection.camelize(underscore)
+    assert underscore == inflection.underscore(camel)
+
+
+def test_camelize_underscore_cycle_preserves_consecutive_underscores() -> None:
+    # https://github.com/jpvanhal/inflection/issues/26
+    word = "a____b_c"
+    for _ in range(4):
+        word = inflection.camelize(word)
+        word = inflection.underscore(word)
+    assert word == "a____b_c"
+
+
+def test_camelize_consecutive_underscores_with_lower() -> None:
+    assert "a__b" == inflection.camelize("a__b", False)
+    assert "__a" == inflection.camelize("__a", False)
 
 
 @pytest.mark.parametrize(
