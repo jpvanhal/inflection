@@ -147,6 +147,26 @@ def _irregular(singular: str, plural: str) -> None:
         ))
 
 
+def _is_uncountable(word: str) -> bool:
+    """
+    Return ``True`` if ``word`` is uncountable or ends with an uncountable
+    word as its last component, as in ``"camel_sheep"`` or ``"CamelSheep"``.
+
+    A mere suffix is not enough: if ``"ors"`` is uncountable, ``"sponsor"``
+    is still countable.
+    """
+    lowered = word.lower()
+    for inflection in UNCOUNTABLES:
+        if not lowered.endswith(inflection.lower()):
+            continue
+        start = len(word) - len(inflection)
+        if start == 0 or word[start - 1] in ' _-':
+            return True
+        if word[start - 1].islower() and word[start].isupper():
+            return True
+    return False
+
+
 def camelize(string: str, uppercase_first_letter: bool = True) -> str:
     """
     Convert strings to CamelCase.
@@ -303,7 +323,7 @@ def pluralize(word: str) -> str:
         'CamelOctopi'
 
     """
-    if not word or word.lower() in UNCOUNTABLES:
+    if not word or _is_uncountable(word):
         return word
     else:
         for rule, replacement in PLURALS:
@@ -330,9 +350,8 @@ def singularize(word: str) -> str:
         'CamelOctopus'
 
     """
-    for inflection in UNCOUNTABLES:
-        if re.search(r'(?i)\b(%s)\Z' % inflection, word):
-            return word
+    if _is_uncountable(word):
+        return word
 
     for rule, replacement in SINGULARS:
         if re.search(rule, word):
