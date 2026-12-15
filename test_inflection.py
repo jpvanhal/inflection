@@ -95,6 +95,12 @@ SINGULAR_TO_PLURAL: TestParameters = (
     ("mouse", "mice"),
 
     ("louse", "lice"),
+    ("tooth", "teeth"),
+    ("leaf", "leaves"),
+    ("hero", "heroes"),
+    ("deer", "deer"),
+    ("criterion", "criteria"),
+    ("phenomenon", "phenomena"),
     ("house", "houses"),
     ("octopus", "octopi"),
     ("virus", "viri"),
