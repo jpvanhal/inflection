@@ -33,7 +33,7 @@ PLURALS: RegexReplaceList = [
     (r"(?i)sis$", 'ses'),
     (r"(?i)([ti])a$", r'\1a'),
     (r"(?i)([ti])um$", r'\1a'),
-    (r"(?i)(buffal|potat|tomat)o$", r'\1oes'),
+    (r"(?i)(buffal|potat|tomat|her)o$", r'\1oes'),
     (r"(?i)(bu)s$", r'\1ses'),
     (r"(?i)(alias|status|bias|atlas|(?:^|_)gas)$", r'\1es'),
     (r"(?i)(octop|vir)i$", r'\1i'),
@@ -91,6 +91,7 @@ UNCOUNTABLES: typing.Set[str] = {
     'series',
     'sheep',
     'species',
+    'deer',
     'diabetes'}
 
 
@@ -438,3 +439,7 @@ _irregular('zombie', 'zombies')
 _irregular('goose', 'geese')
 _irregular('mongoose', 'mongooses')
 _irregular('foot', 'feet')
+_irregular('tooth', 'teeth')
+_irregular('leaf', 'leaves')
+_irregular('criterion', 'criteria')
+_irregular('phenomenon', 'phenomena')
