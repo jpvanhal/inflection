@@ -77,6 +77,8 @@ SINGULARS: RegexReplaceList = [
     (r"(?i)([ti])a$", r'\1um'),
     (r"(?i)(n)ews$", r'\1ews'),
     (r"(?i)(ss)$", r'\1'),
+    (r"(?i)(bayou|caribou|marabou|bijou)s$", r'\1'),
+    (r"(?i)(ous)$", r'\1'),
     (r"(?i)s$", ''),
 ]
 
