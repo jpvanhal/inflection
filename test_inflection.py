@@ -496,3 +496,34 @@ def test_singular_nouns_ending_in_single_s(singular: str, plural: str) -> None:
     assert inflection.singularize(plural) == singular
     assert inflection.pluralize(singular) == plural
     assert inflection.pluralize(plural) == plural
+
+
+def test_cached_functions_match_uncached() -> None:
+    """The lru_cache wrappers must never alter results."""
+    words = [
+        "person", "people", "sheep", "octopus", "address", "fish",
+        "CamelCaseWord", "some_field", "some-field", "Mister Hyde",
+        "", "ÄÖÜ äöü ß", "123numbers",
+    ]
+    names = [
+        "camelize", "dasherize", "humanize", "parameterize", "pluralize",
+        "singularize", "tableize", "titleize", "transliterate", "underscore",
+    ]
+    for name in names:
+        fn = getattr(inflection, name)
+        raw = fn.__wrapped__
+        for word in words:
+            assert fn(word) == raw(word), (name, word)
+        # repeated calls must be served from the cache
+        hits_before = fn.cache_info().hits
+        for word in words:
+            fn(word)
+        assert fn.cache_info().hits > hits_before, name
+
+
+def test_cached_numeric_functions_match_uncached() -> None:
+    for name in ("ordinal", "ordinalize"):
+        fn = getattr(inflection, name)
+        raw = fn.__wrapped__
+        for number in (0, 1, 2, 3, 4, 11, 12, 13, 21, 22, 101):
+            assert fn(number) == raw(number), (name, number)
