@@ -147,6 +147,33 @@ def _irregular(singular: str, plural: str) -> None:
         ))
 
 
+def _is_uncountable(word: str) -> bool:
+    """
+    Return whether ``word`` ends with an uncountable word.
+
+    The uncountable word may be the whole string, the last word of a
+    compound separated by whitespace, an underscore or a hyphen, or the
+    last word of a CamelCase compound. A mere suffix of a longer word,
+    such as the "fish" in "jellyfish", does not count.
+    """
+    for inflection in UNCOUNTABLES:
+        if not inflection:
+            continue
+        if re.search(
+            r"(?i)(?:^|[\s_-])%s\Z" % re.escape(inflection), word
+        ):
+            return True
+        if re.search(
+            r"(?<=[a-z0-9])%s(?i:%s)\Z" % (
+                re.escape(inflection[0].upper()),
+                re.escape(inflection[1:]),
+            ),
+            word,
+        ):
+            return True
+    return False
+
+
 def camelize(string: str, uppercase_first_letter: bool = True) -> str:
     """
     Convert strings to CamelCase.
@@ -299,11 +326,13 @@ def pluralize(word: str) -> str:
         'octopi'
         >>> pluralize("sheep")
         'sheep'
+        >>> pluralize("black_sheep")
+        'black_sheep'
         >>> pluralize("CamelOctopus")
         'CamelOctopi'
 
     """
-    if not word or word.lower() in UNCOUNTABLES:
+    if not word or _is_uncountable(word):
         return word
     else:
         for rule, replacement in PLURALS:
@@ -330,9 +359,8 @@ def singularize(word: str) -> str:
         'CamelOctopus'
 
     """
-    for inflection in UNCOUNTABLES:
-        if re.search(r'(?i)\b(%s)\Z' % inflection, word):
-            return word
+    if _is_uncountable(word):
+        return word
 
     for rule, replacement in SINGULARS:
         if re.search(rule, word):
