@@ -99,6 +99,8 @@ SINGULAR_TO_PLURAL: TestParameters = (
     ("octopus", "octopi"),
     ("virus", "viri"),
     ("alias", "aliases"),
+    ("bayou", "bayous"),
+    ("caribou", "caribous"),
     ("saga", "sagas"),
     ("omega", "omegas"),
     ("portfolio", "portfolios"),
@@ -357,6 +359,27 @@ def test_singularize_plural(singular: str, plural: str) -> None:
 def test_pluralize_plural(singular: str, plural: str) -> None:
     assert plural == inflection.pluralize(plural)
     assert plural.capitalize() == inflection.pluralize(plural.capitalize())
+
+
+@pytest.mark.parametrize("word", [
+    "dangerous",
+    "ambitious",
+    "famous",
+    "nervous",
+    "serious",
+    "obvious",
+    "various",
+    "curious",
+    "jealous",
+    "enormous",
+    "rendezvous",
+    "couscous",
+])
+def test_singularize_ous_adjectives(word: str) -> None:
+    # Words ending in -ous are adjectives, not plurals, so the final
+    # "s" must not be stripped.
+    assert word == inflection.singularize(word)
+    assert word.capitalize() == inflection.singularize(word.capitalize())
 
 
 @pytest.mark.parametrize(("before", "titleized"), MIXTURE_TO_TITLEIZED)
