@@ -9,6 +9,7 @@
 
     :license: MIT, see LICENSE for more details.
 """
+import functools
 import re
 import typing
 import unicodedata
@@ -147,6 +148,7 @@ def _irregular(singular: str, plural: str) -> None:
         ))
 
 
+@functools.lru_cache(maxsize=1024)
 def camelize(string: str, uppercase_first_letter: bool = True) -> str:
     """
     Convert strings to CamelCase.
@@ -174,6 +176,7 @@ def camelize(string: str, uppercase_first_letter: bool = True) -> str:
         return string[:1].lower() + camelize(string)[1:]
 
 
+@functools.lru_cache(maxsize=1024)
 def dasherize(word: str) -> str:
     """Replace underscores with dashes in the string.
 
@@ -186,6 +189,7 @@ def dasherize(word: str) -> str:
     return word.replace('_', '-')
 
 
+@functools.lru_cache(maxsize=1024)
 def humanize(word: str) -> str:
     """
     Capitalize the first word and turn underscores into spaces and strip a
@@ -207,6 +211,7 @@ def humanize(word: str) -> str:
     return word
 
 
+@functools.lru_cache(maxsize=1024)
 def ordinal(number: int) -> str:
     """
     Return the suffix that should be added to a number to denote the position
@@ -239,6 +244,7 @@ def ordinal(number: int) -> str:
         }.get(number % 10, "th")
 
 
+@functools.lru_cache(maxsize=1024)
 def ordinalize(number: int) -> str:
     """
     Turn a number into an ordinal string used to denote the position in an
@@ -263,6 +269,7 @@ def ordinalize(number: int) -> str:
     return "{}{}".format(number, ordinal(number))
 
 
+@functools.lru_cache(maxsize=1024)
 def parameterize(string: str, separator: str = '-') -> str:
     """
     Replace special characters in a string so that it may be used as part of a
@@ -287,6 +294,7 @@ def parameterize(string: str, separator: str = '-') -> str:
     return string.lower()
 
 
+@functools.lru_cache(maxsize=1024)
 def pluralize(word: str) -> str:
     """
     Return the plural form of a word.
@@ -312,6 +320,7 @@ def pluralize(word: str) -> str:
         return word
 
 
+@functools.lru_cache(maxsize=1024)
 def singularize(word: str) -> str:
     """
     Return the singular form of a word, the reverse of :func:`pluralize`.
@@ -340,6 +349,7 @@ def singularize(word: str) -> str:
     return word
 
 
+@functools.lru_cache(maxsize=1024)
 def tableize(word: str) -> str:
     """
     Create the name of a table like Rails does for models to table names. This
@@ -357,6 +367,7 @@ def tableize(word: str) -> str:
     return pluralize(underscore(word))
 
 
+@functools.lru_cache(maxsize=1024)
 def titleize(word: str) -> str:
     """
     Capitalize all the words and replace some characters in the string to
@@ -387,6 +398,7 @@ def titleize(word: str) -> str:
     return re.sub(ordinal, lambda match: match.group(0).lower(), title)
 
 
+@functools.lru_cache(maxsize=1024)
 def transliterate(string: str) -> str:
     """
     Replace non-ASCII characters with an ASCII approximation. If no
@@ -405,6 +417,7 @@ def transliterate(string: str) -> str:
     return normalized.encode('ascii', 'ignore').decode('ascii')
 
 
+@functools.lru_cache(maxsize=1024)
 def underscore(word: str) -> str:
     """
     Make an underscored, lowercase form from the expression in the string.
