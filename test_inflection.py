@@ -496,3 +496,8 @@ def test_singular_nouns_ending_in_single_s(singular: str, plural: str) -> None:
     assert inflection.singularize(plural) == singular
     assert inflection.pluralize(singular) == plural
     assert inflection.pluralize(plural) == plural
+
+
+def test_underscore_with_uppercase_first_letter() -> None:
+    assert inflection.underscore("DeviceType", uppercase_first_letter=True) == "Device_type"
+    assert inflection.underscore("", uppercase_first_letter=True) == ""
