@@ -318,6 +318,23 @@ def test_uncountability(word: str) -> None:
     assert inflection.pluralize(word) == inflection.singularize(word)
 
 
+def test_compound_uncountable_word() -> None:
+    for word in (
+        "camel_sheep",
+        "CamelSheep",
+        "office_equipment",
+        "pocket_money",
+        "blue_jeans",
+        "CamelJeans",
+        "funky jeans",
+    ):
+        assert word == inflection.pluralize(word)
+        assert word == inflection.singularize(word)
+
+    assert "black_sheep" == inflection.tableize("BlackSheep")
+    assert "office_equipment" == inflection.tableize("OfficeEquipment")
+
+
 def test_uncountable_word_is_not_greedy() -> None:
     uncountable_word = "ors"
     countable_word = "sponsor"
