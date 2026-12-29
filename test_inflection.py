@@ -462,6 +462,25 @@ def test_humanize(underscore: str, human: str) -> None:
     assert human == inflection.humanize(underscore)
 
 
+@pytest.mark.parametrize(
+    ("word", "expected"),
+    [
+        ("EMPLOYEE_SALARY", "Employee salary"),
+        ("CAFÉ_AU_LAIT", "Café au lait"),
+        ("CAFÉ_id", "Café"),
+        ("ÄLÄMÖLÖ", "Älämölö"),
+        ("MÜNCHEN_STADT", "München stadt"),
+        ("ANA_ÍNDIA", "Ana índia"),
+        ("ΑΘΉΝΑ_ΕΛΛΆΔΑ", "Αθήνα ελλάδα"),
+        ("МОСКВА_РОССИЯ", "Москва россия"),
+        ("MAẞ_STAB", "Maß stab"),
+        ("", ""),
+    ],
+)
+def test_humanize_lowercases_unicode(word: str, expected: str) -> None:
+    assert inflection.humanize(word) == expected
+
+
 @pytest.mark.parametrize(("number", "ordinalized"), ORDINAL_NUMBERS)
 def test_ordinal(number: str, ordinalized: str) -> None:
     assert ordinalized == number + inflection.ordinal(int(number))
