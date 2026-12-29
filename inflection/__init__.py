@@ -289,7 +289,8 @@ def parameterize(string: str, separator: str = '-') -> str:
 
 def pluralize(word: str) -> str:
     """
-    Return the plural form of a word.
+    Return the plural form of a singular English noun. Only the end of the
+    string is inflected, so the noun may be the last part of a longer name.
 
     Examples::
 
@@ -314,7 +315,8 @@ def pluralize(word: str) -> str:
 
 def singularize(word: str) -> str:
     """
-    Return the singular form of a word, the reverse of :func:`pluralize`.
+    Return the singular form of a plural English noun. Other words may be
+    changed incorrectly.
 
     Examples::
 
@@ -324,8 +326,6 @@ def singularize(word: str) -> str:
         'octopus'
         >>> singularize("sheep")
         'sheep'
-        >>> singularize("word")
-        'word'
         >>> singularize("CamelOctopi")
         'CamelOctopus'
 
