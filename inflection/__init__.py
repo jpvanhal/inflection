@@ -54,7 +54,7 @@ SINGULARS: RegexReplaceList = [
     (r"(?i)(octop|vir)(us|i)$", r'\1us'),
     (r"(?i)^(a)x[ie]s$", r'\1xis'),
     (r"(?i)(cris|test)(is|es)$", r'\1is'),
-    (r"(?i)(shoe)s$", r'\1'),
+    (r"(?i)(shoe|canoe)s$", r'\1'),
     (r"(?i)(o)es$", r'\1'),
     (r"(?i)(bus)(es)?$", r'\1'),
     (r"(?i)(m|l)ice$", r'\1ouse'),
