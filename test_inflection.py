@@ -341,6 +341,32 @@ def test_uncountable_word_is_not_greedy() -> None:
         inflection.UNCOUNTABLES.remove(uncountable_word)
 
 
+@pytest.mark.parametrize("word", [
+    "black sheep",
+    "black_sheep",
+    "black-sheep",
+    "BlackSheep",
+    "tropical fish",
+    "tropical_fish",
+    "office equipment",
+    "funky_jeans",
+])
+def test_uncountable_compound_words(word: str) -> None:
+    assert word == inflection.pluralize(word)
+    assert word == inflection.singularize(word)
+
+
+def test_tableize_uncountable_compound_words() -> None:
+    assert "black_sheep" == inflection.tableize("BlackSheep")
+    assert "tropical_fish" == inflection.tableize("TropicalFish")
+    assert "office_equipment" == inflection.tableize("OfficeEquipment")
+
+
+def test_uncountable_word_as_prefix_is_not_uncountable() -> None:
+    assert "sheepdogs" == inflection.pluralize("sheepdog")
+    assert "sheepdog" == inflection.singularize("sheepdogs")
+
+
 @pytest.mark.parametrize(("singular", "plural"), SINGULAR_TO_PLURAL)
 def test_pluralize_singular(singular: str, plural: str) -> None:
     assert plural == inflection.pluralize(singular)
