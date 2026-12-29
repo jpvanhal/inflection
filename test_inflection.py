@@ -27,6 +27,12 @@ SINGULAR_TO_PLURAL: TestParameters = (
     ("ability", "abilities"),
     ("agency", "agencies"),
     ("movie", "movies"),
+    ("cookie", "cookies"),
+    ("brownie", "brownies"),
+    ("pie", "pies"),
+    ("apple_pie", "apple_pies"),
+    ("tie", "ties"),
+    ("bow_tie", "bow_ties"),
 
     ("archive", "archives"),
 
