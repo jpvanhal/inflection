@@ -95,6 +95,8 @@ SINGULAR_TO_PLURAL: TestParameters = (
     ("mouse", "mice"),
 
     ("louse", "lice"),
+    ("slice", "slices"),
+    ("splice", "splices"),
     ("house", "houses"),
     ("octopus", "octopi"),
     ("virus", "viri"),
@@ -113,6 +115,7 @@ SINGULAR_TO_PLURAL: TestParameters = (
 
     ("rice", "rice"),
     ("pasta", "pasta"),
+    ("this", "this"),
     ("diabetes", "diabetes"),
     ("shoe", "shoes"),
 

@@ -21,7 +21,7 @@ PLURALS: RegexReplaceList = [
     (r"(?i)(quiz)$", r'\1zes'),
     (r"(?i)^(oxen)$", r'\1'),
     (r"(?i)^(ox)$", r'\1en'),
-    (r"(?i)(m|l)ice$", r'\1ice'),
+    (r"(?i)^(m|l)ice$", r'\1ice'),
     (r"(?i)(m|l)ouse$", r'\1ice'),
     (r"(?i)(passer)s?by$", r'\1sby'),
     (r"(?i)(matr|vert|ind)(?:ix|ex)$", r'\1ices'),
@@ -57,7 +57,7 @@ SINGULARS: RegexReplaceList = [
     (r"(?i)(shoe)s$", r'\1'),
     (r"(?i)(o)es$", r'\1'),
     (r"(?i)(bus)(es)?$", r'\1'),
-    (r"(?i)(m|l)ice$", r'\1ouse'),
+    (r"(?i)^(m|l)ice$", r'\1ouse'),
     (r"(?i)(x|ch|ss|sh)es$", r'\1'),
     (r"(?i)(m)ovies$", r'\1ovie'),
     (r"(?i)(s)eries$", r'\1eries'),
@@ -91,6 +91,7 @@ UNCOUNTABLES: typing.Set[str] = {
     'series',
     'sheep',
     'species',
+    'this',
     'diabetes'}
 
 
