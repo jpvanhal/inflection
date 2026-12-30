@@ -496,3 +496,20 @@ def test_singular_nouns_ending_in_single_s(singular: str, plural: str) -> None:
     assert inflection.singularize(plural) == singular
     assert inflection.pluralize(singular) == plural
     assert inflection.pluralize(plural) == plural
+
+
+@pytest.mark.parametrize("plural, singular", [
+    ("octopuses", "octopus"),
+    ("Octopuses", "Octopus"),
+    ("viruses", "virus"),
+    ("Viruses", "Virus"),
+    ("CamelOctopuses", "CamelOctopus"),
+])
+def test_singularize_us_plural_with_es(plural: str, singular: str) -> None:
+    assert inflection.singularize(plural) == singular
+
+
+def test_police_is_uncountable() -> None:
+    assert inflection.singularize("police") == "police"
+    assert inflection.pluralize("police") == "police"
+    assert inflection.singularize("Police") == "Police"
