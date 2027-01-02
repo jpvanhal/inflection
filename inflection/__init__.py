@@ -17,7 +17,16 @@ __version__ = '0.6.1'
 
 RegexReplaceList = typing.List[typing.Tuple[str, str]]
 
+# These singular nouns already end in s. Match a whole final word so
+# suffixes of unrelated names do not change.
+_SINGLE_S = (
+    r"(?i)((?:^|[\W_])(?:abacus|bonus|campus|canvas|census|chorus|circus|"
+    r"crocus|genius|hibiscus|ibis|lens|mantis|metropolis|pelvis|platypus|"
+    r"prospectus|rhinoceros|sinus|surplus|trellis|walrus))"
+)
+
 PLURALS: RegexReplaceList = [
+    (_SINGLE_S + r"$", r'\1es'),
     (r"(?i)(quiz)$", r'\1zes'),
     (r"(?i)^(oxen)$", r'\1'),
     (r"(?i)^(ox)$", r'\1en'),
@@ -44,6 +53,7 @@ PLURALS: RegexReplaceList = [
 ]
 
 SINGULARS: RegexReplaceList = [
+    (_SINGLE_S + r"(?:es)?$", r'\1'),
     (r"(?i)(database)s$", r'\1'),
     (r"(?i)(quiz)zes$", r'\1'),
     (r"(?i)(matr)ices$", r'\1ix'),
